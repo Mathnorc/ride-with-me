@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Recherche d'entraînements - Ride With Me{% endblock %}
+{% block content %}
+<h1>Recherche d'entraînements</h1>
+<form method="get" action="/search">
+    <label for="city">Ville</label>
+    <input type="text" name="city" id="city" value="{{ city or '' }}">
+    <button class="btn" type="submit">Rechercher</button>
+</form>
+{% if trainings is not none %}
+    <h2>Résultats</h2>
+    {% if trainings %}
+        {% for tr in trainings %}
+            <div class="training-card">
+                <h3><a href="/training/{{ tr.id }}">{{ tr.title or 'Entraînement' }}</a></h3>
+                <p><strong>Lieu :</strong> {{ tr.location }}</p>
+                <p><strong>Date :</strong> {{ tr.date }} à {{ tr.time }}</p>
+                <p><strong>Difficulté :</strong> {{ tr.difficulty }}</p>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>Aucun entraînement trouvé.</p>
+    {% endif %}
+{% endif %}
+{% endblock %}

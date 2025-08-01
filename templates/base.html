@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Ride With Me{% endblock %}</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/">Accueil</a>
+            {% if current_user %}
+                <a href="/trainings/propose">Proposer un entraînement</a>
+                <a href="/search">Rechercher</a>
+                <a href="/activities/import">Importer une activité</a>
+            <a href="/notifications">Notifications</a>
+                <a href="/profile/{{ current_user.username }}">Mon profil</a>
+                <a href="/logout">Déconnexion</a>
+            {% else %}
+                <a href="/search">Rechercher</a>
+                <a href="/login">Connexion</a>
+                <a href="/register">Inscription</a>
+            {% endif %}
+        </nav>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    <footer>
+        <p>&copy; 2025 Ride With Me</p>
+    </footer>
+</body>
+</html>

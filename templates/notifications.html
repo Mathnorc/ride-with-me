@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Notifications - Ride With Me{% endblock %}
+
+{% block content %}
+<h1>Mes notifications</h1>
+{% if notifications %}
+    <ul>
+    {% for notif in notifications %}
+        <li style="margin-bottom: 8px;">
+            {% if notif.link %}
+                <a href="{{ notif.link }}">{{ notif.message }}</a>
+            {% else %}
+                {{ notif.message }}
+            {% endif %}
+            <small style="color: gray;"> — {{ notif.created_at }}</small>
+        </li>
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>Vous n'avez aucune notification.</p>
+{% endif %}
+{% endblock %}

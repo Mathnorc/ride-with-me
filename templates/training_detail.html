@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Détail de l'entraînement - Ride With Me{% endblock %}
+{% block content %}
+<h1>{{ training.title or 'Entraînement' }}</h1>
+<p><strong>Organisateur :</strong> <a href="/profile/{{ creator.username }}">{{ creator.username }}</a></p>
+<p><strong>Lieu :</strong> {{ training.location }}</p>
+<p><strong>Date :</strong> {{ training.date }} à {{ training.time }}</p>
+<p><strong>Distance :</strong> {{ training.distance }} km</p>
+<p><strong>Difficulté :</strong> {{ training.difficulty }}</p>
+<p><strong>Participants :</strong> {{ participant_count }} / {{ training.max_participants }}</p>
+{% if training.route_link %}<p><strong>Itinéraire :</strong> <a href="{{ training.route_link }}" target="_blank">Voir le parcours</a></p>{% endif %}
+{% if training.description %}<p><strong>Description :</strong> {{ training.description }}</p>{% endif %}
+
+<h2>Participants</h2>
+<ul>
+    {% for p in participants %}
+        <li><a href="/profile/{{ p.username }}">{{ p.username }}</a></li>
+    {% endfor %}
+    {% if not participants %}<li>Aucun participant pour le moment.</li>{% endif %}
+</ul>
+
+{% if current_user %}
+    {% if not joined and participant_count < training.max_participants %}
+        <form method="post" action="/training/{{ training.id }}/join">
+            <button class="btn" type="submit">S'inscrire</button>
+        </form>
+    {% elif joined %}
+        <form method="post" action="/training/{{ training.id }}/leave">
+            <button class="btn" type="submit">Se désinscrire</button>
+        </form>
+    {% else %}
+        <p><em>Nombre maximum de participants atteint.</em></p>
+    {% endif %}
+{% else %}
+    <p><em>Connectez-vous pour vous inscrire.</em></p>
+{% endif %}
+
+<h2>Commentaires</h2>
+<div>
+    {% if comments %}
+        {% for c in comments %}
+            <div class="comment" style="border-bottom:1px solid #eee; padding:5px 0;">
+                <p><strong><a href="/profile/{{ c.username }}">{{ c.username }}</a></strong> — {{ c.created_at }}<br>{{ c.content }}</p>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>Aucun commentaire pour le moment.</p>
+    {% endif %}
+</div>
+{% if current_user %}
+    <h3>Laisser un commentaire</h3>
+    <form method="post" action="/training/{{ training.id }}/comment">
+        <textarea name="content" rows="3" placeholder="Votre commentaire..." required></textarea>
+        <button class="btn" type="submit">Publier</button>
+    </form>
+{% else %}
+    <p><em>Connectez-vous pour commenter.</em></p>
+{% endif %}
+
+{% endblock %}

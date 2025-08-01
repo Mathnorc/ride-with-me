@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Importer une activité - Ride With Me{% endblock %}
+{% block content %}
+<h1>Importer une activité</h1>
+<p>Pour une intégration complète avec Strava ou Garmin, vous devrez créer une
+application sur les plateformes concernées et implémenter le flux OAuth. Vous
+pouvez connecter vos comptes depuis cette page et les activités seront
+importées automatiquement lorsqu'elles seront synchronisées.</p>
+
+<div style="margin-bottom:15px;">
+    <a class="btn" href="/connect/strava">Connecter mon compte Strava</a>
+    <a class="btn" href="/connect/garmin" style="margin-left:10px;">Connecter mon compte Garmin</a>
+</div>
+<form method="post" action="/activities/import">
+    <label for="source">Source</label>
+    <select name="source" id="source" required>
+        <option value="Strava">Strava</option>
+        <option value="Garmin">Garmin</option>
+        <option value="Autre">Autre</option>
+    </select>
+
+    <label for="external_id">Identifiant externe (optionnel)</label>
+    <input type="text" name="external_id" id="external_id">
+
+    <label for="name">Nom de l'activité</label>
+    <input type="text" name="name" id="name" required>
+
+    <label for="distance">Distance (km)</label>
+    <input type="number" name="distance" id="distance" step="0.1" min="0" required>
+
+    <label for="moving_time">Durée (minutes)</label>
+    <input type="number" name="moving_time" id="moving_time" min="0" required>
+
+    <label for="start_date">Date</label>
+    <input type="date" name="start_date" id="start_date" required>
+
+    <label for="activity_type">Type d'activité</label>
+    <input type="text" name="activity_type" id="activity_type" required>
+
+    <label for="polyline">Polyline (optionnel)</label>
+    <textarea name="polyline" id="polyline" rows="2"></textarea>
+
+    <button class="btn" type="submit">Importer</button>
+</form>
+{% endblock %}

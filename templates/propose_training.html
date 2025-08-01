@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Proposer un entraînement - Ride With Me{% endblock %}
+{% block content %}
+<h1>Proposer un entraînement</h1>
+{% if error %}<p style="color:red;">{{ error }}</p>{% endif %}
+<form method="post" action="/trainings/propose">
+    <label for="title">Titre (optionnel)</label>
+    <input type="text" name="title" id="title">
+
+    <label for="location">Lieu / Ville</label>
+    <input type="text" name="location" id="location" required>
+
+    <label for="date">Date</label>
+    <input type="date" name="date" id="date" required>
+
+    <label for="time">Heure</label>
+    <input type="time" name="time" id="time" required>
+
+    <label for="distance">Distance (km)</label>
+    <input type="number" name="distance" id="distance" step="0.1" min="0" required>
+
+    <label for="difficulty">Difficulté</label>
+    <select name="difficulty" id="difficulty" required>
+        <option value="Facile">Facile</option>
+        <option value="Moyen">Moyen</option>
+        <option value="Difficile">Difficile</option>
+    </select>
+
+    <label for="max_participants">Participants max</label>
+    <input type="number" name="max_participants" id="max_participants" min="1" value="5" required>
+
+    <label for="route_link">Lien d'itinéraire (GPX ou carte) (optionnel)</label>
+    <input type="url" name="route_link" id="route_link">
+
+    <label for="description">Description (optionnel)</label>
+    <textarea name="description" id="description" rows="3"></textarea>
+
+    <button class="btn" type="submit">Créer l'entraînement</button>
+</form>
+{% endblock %}
